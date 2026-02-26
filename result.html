@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interview Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="result-bg">
+
+<div class="result-container">
+
+    <div id="robot" class="robot-large">🤖</div>
+
+    <h2>Interview Completed</h2>
+
+    <h3>Your Final Score</h3>
+
+    <div class="score-circle" style="--score: {{ percentage }};">
+        <span>{{ percentage }}%</span>
+    </div>
+
+    <h3 id="grade"></h3>
+    <p id="status"></p>
+
+    <hr style="margin:20px 0; opacity:0.3;">
+
+    <p>Total Questions: {{ total }}</p>
+    <p>Answered: {{ answered }}</p>
+    <p>Skipped: {{ skipped }}</p>
+
+    <button onclick="window.location.href='/'">Try Again</button>
+
+</div>
+
+<script>
+let score = {{ percentage }};
+let gradeText = "";
+let statusText = "";
+let robot = document.getElementById("robot");
+
+if(score >= 85){
+    gradeText = "Grade: A";
+    statusText = "Excellent Performance – You are Interview Ready!";
+    robot.innerHTML = "🤖✨";
+}
+else if(score >= 70){
+    gradeText = "Grade: B";
+    statusText = "Very Good – Just Minor Improvements Needed.";
+    robot.innerHTML = "🤖👍";
+}
+else if(score >= 50){
+    gradeText = "Grade: C";
+    statusText = "Average Performance – Keep Practicing.";
+    robot.innerHTML = "🤖🙂";
+}
+else{
+    gradeText = "Grade: D";
+    statusText = "Needs Improvement – Practice More Structured Answers.";
+    robot.innerHTML = "🤖😕";
+}
+
+document.getElementById("grade").innerText = gradeText;
+document.getElementById("status").innerText = statusText;
+</script>
+
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Interview Bot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="robot">🤖</div>
+
+    <h2 id="question">Welcome to Smart AI Interview</h2>
+
+    <textarea id="answer" placeholder="Type your answer here..." style="display:none;"></textarea>
+
+    <div class="buttons">
+        <button id="startBtn" onclick="startInterview()">Start Interview</button>
+        <button id="submitBtn" onclick="submitAnswer()" style="display:none;">Submit</button>
+        <button id="skipBtn" onclick="skipQuestion()" style="display:none;">Skip</button>
+    </div>
+
+</div>
+
+<script>
+
+function startInterview() {
+    document.getElementById("startBtn").style.display = "none";
+    document.getElementById("answer").style.display = "block";
+    document.getElementById("submitBtn").style.display = "inline-block";
+    document.getElementById("skipBtn").style.display = "inline-block";
+    loadQuestion();
+}
+
+function loadQuestion() {
+    fetch("/question")
+    .then(res => res.json())
+    .then(data => {
+        if(data.completed){
+            window.location.href="/result";
+        } else {
+            document.getElementById("question").innerText = data.question;
+        }
+    });
+}
+
+function submitAnswer(){
+    let ans = document.getElementById("answer").value;
+
+    if(ans.trim() === ""){
+        alert("Please write an answer or skip.");
+        return;
+    }
+
+    fetch("/submit", {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({answer:ans})
+    })
+    .then(res=>res.json())
+    .then(data=>{
+        if(data.completed){
+            window.location.href="/result";
+        } else {
+            document.getElementById("answer").value="";
+            loadQuestion();
+        }
+    });
+}
+
+function skipQuestion(){
+    fetch("/skip",{method:"POST"})
+    .then(res=>res.json())
+    .then(data=>{
+        if(data.completed){
+            window.location.href="/result";
+        } else {
+            loadQuestion();
+        }
+    });
+}
+
+</script>
+
+</body>
+</html>
